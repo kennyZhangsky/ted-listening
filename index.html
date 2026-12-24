@@ -135,15 +135,15 @@ nav{display:none}
 #wordCount{white-space:nowrap;font:500 .9375rem/1.2 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--quiet);letter-spacing:0}
 body:not(.is-book) .audioIcon,.is-book .bookIcon,.is-book nav,.is-book .library{display:none}
 .notebook{background:#fffefa;border-radius:19px;border:1px solid #dedfd6;padding:0 clamp(22px,2.7vw,35px) 8px}
-.filters,.search,.notebook li,.term{display:flex;align-items:center}
-.filters{position:sticky;top:0;background:#fffefa;gap:18px;padding:22px 0;border-bottom:1px solid #dedfd6}
+.filters,.search,.term{display:flex;align-items:center}
+.filters{position:sticky;top:0;background:#fffefa;gap:18px;padding:22px 0 14px;z-index:1}
 .search{gap:10px;flex:1;color:var(--quiet);padding:0 12px;border-radius:10px;border:1px solid #d9ded4;min-width:0;background:white}
 .search:focus-within{outline:2px solid var(--deep)}
 .search input{line-height:1.3;min-width:0;flex:1;color:var(--ink);height:44px;font:inherit;font-size:1rem;border:none;outline:none;background:none;padding:0}
 .search input::placeholder{color:#65756f}
 .filters select{padding:0 19px 0 4px;min-width:98px;height:44px;font-size:.9375rem;text-align-last:center;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' stroke='%23153e39' stroke-width='1.7' fill='none'/%3E%3C/svg%3E") no-repeat right 4px center}
 .notebook ul{margin:0;padding:0;list-style:none}
-.notebook li{padding:1.375rem 0;gap:2rem;line-height:1.45}
+.notebook li{display:grid;grid-template-columns:minmax(210px,1.15fr) 1fr 1.5fr;align-items:center;padding:1.375rem 0;gap:.9rem 2rem;line-height:1.45}
 .notebook li:not(:last-child){border-bottom:1px solid #e8e9e2}
 .term{align-items:flex-start;flex-direction:column;flex:0 0 27%;flex-wrap:wrap;gap:3px}
 .term strong{font:600 1.5rem/1.25 Georgia,serif;letter-spacing:-.018em;color:var(--deep);overflow-wrap:anywhere}
@@ -152,9 +152,23 @@ body:not(.is-book) .audioIcon,.is-book .bookIcon,.is-book nav,.is-book .library{
 .example{font:1.1875rem/1.4 Georgia,serif;flex:1}
 .example .zh{margin:3px 0 0}
 .empty{padding:54px 0;text-align:center;color:var(--quiet)}
+.scope,.credit{color:var(--quiet);font-size:.875rem;line-height:1.5}
+.scope{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:0 0 13px;border-bottom:1px solid #dedfd6}
+.credit{padding:15px 0 9px;border-top:1px solid #dedfd6}
+.credit a{text-decoration:underline;text-underline-offset:3px}
+.word-stats{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;font-size:.875rem;line-height:1.6;color:var(--quiet);width:100%;font-variant-numeric:tabular-nums}
+.word-stats span+span:before{content:"·";margin-right:10px}
+.talk-link{grid-column:1/-1;display:inline-flex;align-items:baseline;gap:10px;width:fit-content;max-width:100%;padding:6px 0;font-size:1rem;line-height:1.45;color:#19625a}
+.talk-link span[lang]{text-decoration:underline;text-decoration-color:#9ebfb3;text-underline-offset:4px}
+.talk-link:hover{text-decoration:none;color:#0f433d}
+.talk-number{white-space:nowrap;font-weight:650;font-size:.8125rem;letter-spacing:.04em;color:var(--accent)}
+.library:not(:has(.line.current)) .line.referenced{background:#fff1d9;box-shadow:0 0 0 5px #fff1d9}
+.line.referenced:focus:not(:focus-visible){outline:none}
+article:target{border-color:#95ac9f}
 @media(max-width:900px){
   .term{flex-direction:row;align-items:baseline;column-gap:12px}
   .notebook li{display:block;padding:18px 0}
+  .talk-link{margin-top:9px;min-height:40px;align-items:baseline}
   .notebook .meaning{margin:5px 0}
   .example{border-left:2px solid #cfdbcf;margin-top:10px;padding-left:12px}
   .example .zh{margin-top:2px}
@@ -167,10 +181,13 @@ body:not(.is-book) .audioIcon,.is-book .bookIcon,.is-book nav,.is-book .library{
   .page-tools{gap:11px}
   #changeView{padding:0 8px;gap:5px}
   .notebook{padding:0 17px 5px;border-radius:16px}
-  .filters{padding:13px 0;gap:7px}
+  .filters{padding:13px 0 10px;gap:7px}
   .search{padding:0 8px;gap:6px}
   .filters select{font-size:.875rem;min-width:80px;padding-left:0;padding-right:14px;background-position:right 1px center}
   .term strong{font-size:1.4375rem}
+  .word-stats{margin:2px 0}
+  .talk-link{gap:9px;font-size:.9375rem}
+  .scope,.credit{font-size:.875rem}
 }
 @media(max-width:374px){
   .page-tools{gap:8px}
@@ -215,7 +232,7 @@ body:not(.is-book) .audioIcon,.is-book .bookIcon,.is-book nav,.is-book .library{
        </div>
       </div>
       <div class="notice" hidden role="status">音频加载失败，请检查网络后再点一次。</div>
-      <div class="passage" lang="zh-CN"><p><button type="button" class="line" data-start="0" title="只播放这一句"><span class="en" lang="en">In all those very different contexts, one characteristic emerged as a significant predictor of success.</span><span class="zh" lang="zh-CN">在这些截然不同的情境中，我们发现，有一种特质能显著预测一个人能否成功。</span></button></p><p><button type="button" class="line" data-start="7.79" title="只播放这一句"><span class="en" lang="en">And it wasn't social intelligence.</span><span class="zh" lang="zh-CN">这种特质并不是社交智力。</span></button></p><p><button type="button" class="line" data-start="9.98" title="只播放这一句"><span class="en" lang="en">It wasn't good looks, physical health, and it wasn't IQ.</span><span class="zh" lang="zh-CN">出众的外貌、健康的体魄和高智商，也都不是答案。</span></button></p><p><button type="button" class="line" data-start="14.89" title="只播放这一句"><span class="en" lang="en">It was grit.</span><span class="zh" lang="zh-CN">答案是坚毅。</span></button></p><p><button type="button" class="line" data-start="16.65" title="只播放这一句"><span class="en" lang="en">Grit is passion and perseverance for very long-term goals.</span><span class="zh" lang="zh-CN">坚毅，就是对长远目标始终怀有热情，并为之坚持不懈。</span></button></p></div>
+      <div class="passage" lang="zh-CN"><p><button type="button" class="line" id="ted-02-line-1" data-start="0" title="只播放这一句"><span class="en" lang="en">In all those very different contexts, one characteristic emerged as a significant predictor of success.</span><span class="zh" lang="zh-CN">在这些截然不同的情境中，我们发现，有一种特质能显著预测一个人能否成功。</span></button></p><p><button type="button" class="line" id="ted-02-line-2" data-start="7.79" title="只播放这一句"><span class="en" lang="en">And it wasn't social intelligence.</span><span class="zh" lang="zh-CN">这种特质并不是社交智力。</span></button></p><p><button type="button" class="line" id="ted-02-line-3" data-start="9.98" title="只播放这一句"><span class="en" lang="en">It wasn't good looks, physical health, and it wasn't IQ.</span><span class="zh" lang="zh-CN">出众的外貌、健康的体魄和高智商，也都不是答案。</span></button></p><p><button type="button" class="line" id="ted-02-line-4" data-start="14.89" title="只播放这一句"><span class="en" lang="en">It was grit.</span><span class="zh" lang="zh-CN">答案是坚毅。</span></button></p><p><button type="button" class="line" id="ted-02-line-5" data-start="16.65" title="只播放这一句"><span class="en" lang="en">Grit is passion and perseverance for very long-term goals.</span><span class="zh" lang="zh-CN">坚毅，就是对长远目标始终怀有热情，并为之坚持不懈。</span></button></p></div>
     </article>
 <article id="ted-01" aria-labelledby="title1">
       <div class="identity"><span class="number">TED &nbsp;01</span><span class="dot"></span><span>Matt Cutts</span></div>
@@ -237,62 +254,32 @@ body:not(.is-book) .audioIcon,.is-book .bookIcon,.is-book nav,.is-book .library{
        </div>
       </div>
       <div class="notice" hidden role="status">音频加载失败，请检查网络后再点一次。</div>
-      <div class="passage" lang="zh-CN"><p><button type="button" class="line" data-start="0.0" title="只播放这一句"><span class="en" lang="en">There's a few things that I learned while doing these 30-day challenges.</span><span class="zh" lang="zh-CN">参加这些为期 30 天的挑战，让我有了几点体会。</span></button></p><p><button type="button" class="line" data-start="3.53" title="只播放这一句"><span class="en" lang="en">The first was, instead of the months flying by, forgotten, the time was much more memorable.</span><span class="zh" lang="zh-CN">首先，以前几个月一晃就过去了，没留下什么印象，而现在，这段时光却格外难忘。</span></button></p><p><button type="button" class="line" data-start="10.92" title="只播放这一句"><span class="en" lang="en">This was part of a challenge I did to take a picture every day for a month.</span><span class="zh" lang="zh-CN">我曾挑战连续一个月每天拍一张照片，这就是其中一张。</span></button></p><p><button type="button" class="line" data-start="14.62" title="只播放这一句"><span class="en" lang="en">And I remember exactly where I was and what I was doing that day.</span><span class="zh" lang="zh-CN">我还清楚地记得那天我在哪儿、在做什么。</span></button></p><p><button type="button" class="line" data-start="19.82" title="只播放这一句"><span class="en" lang="en">I also noticed that as I started to do more and harder 30-day challenges, my self-confidence grew.</span><span class="zh" lang="zh-CN">我还发现，随着我参加的 30 天挑战越来越多、难度越来越大，我也越来越自信了。</span></button></p></div>
+      <div class="passage" lang="zh-CN"><p><button type="button" class="line" id="ted-01-line-1" data-start="0.0" title="只播放这一句"><span class="en" lang="en">There's a few things that I learned while doing these 30-day challenges.</span><span class="zh" lang="zh-CN">参加这些为期 30 天的挑战，让我有了几点体会。</span></button></p><p><button type="button" class="line" id="ted-01-line-2" data-start="3.53" title="只播放这一句"><span class="en" lang="en">The first was, instead of the months flying by, forgotten, the time was much more memorable.</span><span class="zh" lang="zh-CN">首先，以前几个月一晃就过去了，没留下什么印象，而现在，这段时光却格外难忘。</span></button></p><p><button type="button" class="line" id="ted-01-line-3" data-start="10.92" title="只播放这一句"><span class="en" lang="en">This was part of a challenge I did to take a picture every day for a month.</span><span class="zh" lang="zh-CN">我曾挑战连续一个月每天拍一张照片，这就是其中一张。</span></button></p><p><button type="button" class="line" id="ted-01-line-4" data-start="14.62" title="只播放这一句"><span class="en" lang="en">And I remember exactly where I was and what I was doing that day.</span><span class="zh" lang="zh-CN">我还清楚地记得那天我在哪儿、在做什么。</span></button></p><p><button type="button" class="line" id="ted-01-line-5" data-start="19.82" title="只播放这一句"><span class="en" lang="en">I also noticed that as I started to do more and harder 30-day challenges, my self-confidence grew.</span><span class="zh" lang="zh-CN">我还发现，随着我参加的 30 天挑战越来越多、难度越来越大，我也越来越自信了。</span></button></p></div>
     </article>
 </div>
 <section class="notebook" hidden aria-label="生词本">
   <div class="filters">
     <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
     <input type="search" autocomplete="off" spellcheck="false" placeholder="搜索单词、释义或例句" aria-label="搜索单词、释义或例句"></label>
-    <select aria-label="生词排序"><option value="new">最近加入</option><option value="abc">A – Z</option></select>
+    <select aria-label="生词排序"><option value="new">最近加入</option><option value="freq">英语词频</option><option value="count">片段次数</option><option value="abc">A – Z</option></select>
   </div>
-  <ul><li><div class="term"><strong lang="en">perseverance</strong><span class="ipa" lang="en-US">/ˌpɝsəˈvɪrəns/</span></div>
-      <div class="meaning zh">坚持不懈，韧性</div><div class="example"><span lang="en">patience and perseverance</span><span class="zh">耐心与毅力</span></div></li>
-<li><div class="term"><strong lang="en">grit</strong><span class="ipa" lang="en-US">/ɡrɪt/</span></div>
-      <div class="meaning zh">坚毅，毅力</div><div class="example"><span lang="en">show grit under pressure</span><span class="zh">在压力下展现毅力</span></div></li>
-<li><div class="term"><strong lang="en">tension</strong><span class="ipa" lang="en-US">/ˈtenʃən/</span></div>
-      <div class="meaning zh">紧张，矛盾，张力</div><div class="example"><span lang="en">ease the tension</span><span class="zh">缓解紧张气氛</span></div></li>
-<li><div class="term"><strong lang="en">imminent</strong><span class="ipa" lang="en-US">/ˈɪmənənt/</span></div>
-      <div class="meaning zh">即将发生的，迫近的</div><div class="example"><span lang="en">an imminent threat</span><span class="zh">迫在眉睫的威胁</span></div></li>
-<li><div class="term"><strong lang="en">sketch</strong><span class="ipa" lang="en-US">/sketʃ/</span></div>
-      <div class="meaning zh">草图，简要概述</div><div class="example"><span lang="en">sketch out the main idea</span><span class="zh">简要阐述主要思路</span></div></li>
-<li><div class="term"><strong lang="en">fatigue</strong><span class="ipa" lang="en-US">/fəˈtiːɡ/</span></div>
-      <div class="meaning zh">疲劳，疲惫</div><div class="example"><span lang="en">mental fatigue</span><span class="zh">脑力疲劳</span></div></li>
-<li><div class="term"><strong lang="en">whim</strong><span class="ipa" lang="en-US">/wɪm/</span></div>
-      <div class="meaning zh">一时的念头，突发奇想</div><div class="example"><span lang="en">on a whim</span><span class="zh">一时兴起</span></div></li>
-<li><div class="term"><strong lang="en">reimburse</strong><span class="ipa" lang="en-US">/ˌriːɪmˈbɝs/</span></div>
-      <div class="meaning zh">报销，偿付</div><div class="example"><span lang="en">reimburse travel expenses</span><span class="zh">报销差旅费</span></div></li>
-<li><div class="term"><strong lang="en">revert</strong><span class="ipa" lang="en-US">/rɪˈvɝt/</span></div>
-      <div class="meaning zh">恢复，回到原状</div><div class="example"><span lang="en">revert to the original model</span><span class="zh">恢复使用原来的模型</span></div></li>
-<li><div class="term"><strong lang="en">itch</strong><span class="ipa" lang="en-US">/ɪtʃ/</span></div>
-      <div class="meaning zh">发痒，痒感</div><div class="example"><span lang="en">My eyes itch.</span><span class="zh">我的眼睛发痒。</span></div></li>
-<li><div class="term"><strong lang="en">exemplary</strong><span class="ipa" lang="en-US">/ɪɡˈzempləri/</span></div>
-      <div class="meaning zh">堪称典范的</div><div class="example"><span lang="en">exemplary work</span><span class="zh">堪称典范的工作</span></div></li>
-<li><div class="term"><strong lang="en">poignant</strong><span class="ipa" lang="en-US">/ˈpɔɪnjənt/</span></div>
-      <div class="meaning zh">令人伤感的，动人的</div><div class="example"><span lang="en">a poignant reminder</span><span class="zh">令人感慨的提醒</span></div></li>
-<li><div class="term"><strong lang="en">limp</strong><span class="ipa" lang="en-US">/lɪmp/</span></div>
-      <div class="meaning zh">跛行，一瘸一拐地走</div><div class="example"><span lang="en">limp off the field</span><span class="zh">一瘸一拐地离场</span></div></li>
-<li><div class="term"><strong lang="en">inadvertently</strong><span class="ipa" lang="en-US">/ˌɪnədˈvɝtəntli/</span></div>
-      <div class="meaning zh">无意中，不经意地</div><div class="example"><span lang="en">inadvertently introduce bias</span><span class="zh">无意中引入偏差</span></div></li>
-<li><div class="term"><strong lang="en">peripheral</strong><span class="ipa" lang="en-US">/pəˈrɪfərəl/</span></div>
-      <div class="meaning zh">外围的，次要的</div><div class="example"><span lang="en">a peripheral issue</span><span class="zh">一个次要问题</span></div></li>
-<li><div class="term"><strong lang="en">sturdy</strong><span class="ipa" lang="en-US">/ˈstɝdi/</span></div>
-      <div class="meaning zh">结实的，坚固的</div><div class="example"><span lang="en">a sturdy chair</span><span class="zh">一把结实的椅子</span></div></li>
-<li><div class="term"><strong lang="en">conform</strong><span class="ipa" lang="en-US">/kənˈfɔrm/</span></div>
-      <div class="meaning zh">符合，遵守</div><div class="example"><span lang="en">conform to a standard</span><span class="zh">符合某项标准</span></div></li>
-<li><div class="term"><strong lang="en">exemption</strong><span class="ipa" lang="en-US">/ɪɡˈzempʃən/</span></div>
-      <div class="meaning zh">豁免，免除</div><div class="example"><span lang="en">apply for an exemption</span><span class="zh">申请豁免</span></div></li>
-<li><div class="term"><strong lang="en">friction</strong><span class="ipa" lang="en-US">/ˈfrɪkʃən/</span></div>
-      <div class="meaning zh">摩擦，分歧</div><div class="example"><span lang="en">reduce friction between teams</span><span class="zh">减少团队间的摩擦</span></div></li>
-<li><div class="term"><strong lang="en">precede</strong><span class="ipa" lang="en-US">/prɪˈsiːd/</span></div>
-      <div class="meaning zh">在……之前发生</div><div class="example"><span lang="en">A precedes B.</span><span class="zh">A 先于 B 发生。</span></div></li>
-<li><div class="term"><strong lang="en">aisle</strong><span class="ipa" lang="en-US">/aɪl/</span></div>
-      <div class="meaning zh">座位间的过道</div><div class="example"><span lang="en">an aisle seat</span><span class="zh">靠过道的座位</span></div></li>
-<li><div class="term"><strong lang="en">shrug</strong><span class="ipa" lang="en-US">/ʃrʌɡ/</span></div>
-      <div class="meaning zh">耸肩</div><div class="example"><span lang="en">shrug your shoulders</span><span class="zh">耸耸肩</span></div></li>
-<li><div class="term"><strong lang="en">minority</strong><span class="ipa" lang="en-US">/maɪˈnɔrəti/</span></div>
-      <div class="meaning zh">少数，少数群体</div><div class="example"><span lang="en">a minority of participants</span><span class="zh">少数参与者</span></div></li></ul>
+  <div class="scope"><span>最近两次 TED 听写</span><span class="sort-info"></span></div>
+  <ul><li><div class="term" data-rank="13573" data-count="1">
+      <a class="word-link" href="#ted-02-line-5" aria-label="定位 perseverance 的演讲原文"><strong lang="en">perseverance</strong></a>
+      <span class="ipa" lang="en-US">/ˌpɝsəˈvɪrəns/</span>
+      <span class="word-stats"><span>词频排名 13,573</span><span>片段中 1 次</span></span></div>
+      <div class="meaning zh">坚持不懈，韧性</div><div class="example"><span lang="en">patience and perseverance</span><span class="zh">耐心与毅力</span></div>
+      <a class="talk-link" href="#ted-02-line-5" title="定位到演讲原文"><span class="talk-number">TED 02</span>
+        <span lang="en">Grit: The power of passion and perseverance</span></a></li>
+<li><div class="term" data-rank="9008" data-count="2">
+      <a class="word-link" href="#ted-02-line-4" aria-label="定位 grit 的演讲原文"><strong lang="en">grit</strong></a>
+      <span class="ipa" lang="en-US">/ɡrɪt/</span>
+      <span class="word-stats"><span>词频排名 9,008</span><span>片段中 2 次</span></span></div>
+      <div class="meaning zh">坚毅，毅力</div><div class="example"><span lang="en">show grit under pressure</span><span class="zh">在压力下展现毅力</span></div>
+      <a class="talk-link" href="#ted-02-line-4" title="定位到演讲原文"><span class="talk-number">TED 02</span>
+        <span lang="en">Grit: The power of passion and perseverance</span></a></li></ul>
   <p class="empty" hidden>没找到匹配的单词</p>
+  <div class="credit">英语词频排名来自 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener noreferrer">ECDICT</a>，数字越小越常见。片段次数只统计两段听写的英文原文。</div>
 </section>
 </main>
 <script>
@@ -392,6 +379,10 @@ function selectLesson(i) {
 tabs.forEach((tab,i)=>tab.onclick=()=>{
   if (tab.getAttribute('aria-pressed')==='true') return;
   stopAll();
+  if (location.hash.startsWith('#ted-')) {
+    location.replace('#'+lessons[i].id);
+    return;
+  }
   selectLesson(i);
 });
 selectLesson(0);
@@ -410,33 +401,56 @@ const wordList = book.querySelector('ul');
 const entries = Array.from(wordList.children);
 const query = book.querySelector('input');
 const order = book.querySelector('select');
+const sortInfo = book.querySelector('.sort-info');
+const byName = (a,b)=>a.querySelector('strong').textContent.localeCompare(b.querySelector('strong').textContent,'en');
+const stat = (row,field)=>Number(row.querySelector('.term').dataset[field]);
+const searchText = new Map(entries.map(row=>[row,
+  [...row.querySelectorAll('strong,.meaning,.example,.ipa')].map(el=>el.textContent).join(' ').toLowerCase()
+]));
 function filterWords() {
   const keyword=query.value.trim().toLowerCase();
   let n=0;
   for (const row of entries) {
-    row.hidden=!row.textContent.toLowerCase().includes(keyword);
+    row.hidden=!searchText.get(row).includes(keyword);
     if(!row.hidden) n++;
   }
   wordCount.textContent=n+' 词';
-  book.querySelector('.empty').hidden=n!==0;
+  const empty=book.querySelector('.empty');
+  empty.hidden=n!==0;
+  empty.textContent=entries.length?'没找到匹配的单词':'最近两次听写没有新增生词';
 }
 query.addEventListener('input',()=>{filterWords(); window.scrollTo(0,0)});
 order.onchange=()=>{
   const items=entries.slice();
-  if (order.value==='abc') items.sort((a,b)=>a.querySelector('strong').textContent.localeCompare(b.querySelector('strong').textContent,'en'));
+  if (order.value==='abc') items.sort(byName);
+  if (order.value==='freq') items.sort((a,b)=>
+      (stat(a,'rank')||Infinity)-(stat(b,'rank')||Infinity)||byName(a,b));
+  if (order.value==='count') items.sort((a,b)=>stat(b,'count')-stat(a,'count')||byName(a,b));
+  sortInfo.textContent=({freq:'常见词优先',count:'出现次数从多到少'})[order.value]||'';
   wordList.replaceChildren(...items);
   window.scrollTo(0,0);
 };
 function showSection(){
   const words=location.hash==='#words';
+  const dest=document.getElementById(location.hash.slice(1));
+  const card=dest?.closest('article');
+  const line=card && dest.matches('.line') ? dest : null;
   stopAll();
+  document.querySelectorAll('.referenced').forEach(el=>el.classList.remove('referenced'));
   document.body.classList.toggle('is-book',words);
   book.hidden=wordCount.hidden=!words;
   document.querySelector('#pageTitle').textContent=words?'生词本':'TED 原声听写';
   changeView.href=words?'#listening':'#words';
   changeView.querySelector('span').textContent=words?'听写':'生词本';
   document.title=words?'生词本 · TED 原声听写':'TED 原声听写 · 我的复习册';
-  window.scrollTo(0,0);
+  if(card) selectLesson(lessons.indexOf(card));
+  if(line) {
+    line.classList.add('referenced');
+    line.focus({preventScroll:true});
+    line.scrollIntoView({block:'center'});
+  } else {
+    window.scrollTo(0,0);
+  }
 }
 window.addEventListener('hashchange',showSection);
 filterWords();
