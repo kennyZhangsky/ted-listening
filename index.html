@@ -156,8 +156,7 @@ body:not(.is-book) .audioIcon,.is-book .bookIcon,.is-book nav,.is-book .library{
 .scope{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:0 0 13px;border-bottom:1px solid #dedfd6}
 .credit{padding:15px 0 9px;border-top:1px solid #dedfd6}
 .credit a{text-decoration:underline;text-underline-offset:3px}
-.word-stats{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;font-size:.875rem;line-height:1.6;color:var(--quiet);width:100%;font-variant-numeric:tabular-nums}
-.word-stats span+span:before{content:"·";margin-right:10px}
+.word-stats{font-size:.875rem;line-height:1.6;color:var(--quiet);width:100%;font-variant-numeric:tabular-nums}
 .talk-link{grid-column:1/-1;display:inline-flex;align-items:baseline;gap:10px;width:fit-content;max-width:100%;padding:6px 0;font-size:1rem;line-height:1.45;color:#19625a}
 .talk-link span[lang]{text-decoration:underline;text-decoration-color:#9ebfb3;text-underline-offset:4px}
 .talk-link:hover{text-decoration:none;color:#0f433d}
@@ -261,25 +260,25 @@ article:target{border-color:#95ac9f}
   <div class="filters">
     <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
     <input type="search" autocomplete="off" spellcheck="false" placeholder="搜索单词、释义或例句" aria-label="搜索单词、释义或例句"></label>
-    <select aria-label="生词排序"><option value="new">最近加入</option><option value="freq">英语词频</option><option value="count">片段次数</option><option value="abc">A – Z</option></select>
+    <select aria-label="生词排序"><option value="new">最近加入</option><option value="freq">英语词频</option><option value="abc">A – Z</option></select>
   </div>
   <div class="scope"><span>最近两次 TED 听写</span><span class="sort-info"></span></div>
-  <ul><li><div class="term" data-rank="13573" data-count="1">
-      <a class="word-link" href="#ted-02-line-5" aria-label="定位 perseverance 的演讲原文"><strong lang="en">perseverance</strong></a>
+  <ul><li><div class="term" data-rank="13573">
+      <strong lang="en">perseverance</strong>
       <span class="ipa" lang="en-US">/ˌpɝsəˈvɪrəns/</span>
-      <span class="word-stats"><span>词频排名 13,573</span><span>片段中 1 次</span></span></div>
+      <span class="word-stats">词频排名 13,573</span></div>
       <div class="meaning zh">坚持不懈，韧性</div><div class="example"><span lang="en">patience and perseverance</span><span class="zh">耐心与毅力</span></div>
       <a class="talk-link" href="#ted-02-line-5" title="定位到演讲原文"><span class="talk-number">TED 02</span>
         <span lang="en">Grit: The power of passion and perseverance</span></a></li>
-<li><div class="term" data-rank="9008" data-count="2">
-      <a class="word-link" href="#ted-02-line-4" aria-label="定位 grit 的演讲原文"><strong lang="en">grit</strong></a>
+<li><div class="term" data-rank="9008">
+      <strong lang="en">grit</strong>
       <span class="ipa" lang="en-US">/ɡrɪt/</span>
-      <span class="word-stats"><span>词频排名 9,008</span><span>片段中 2 次</span></span></div>
+      <span class="word-stats">词频排名 9,008</span></div>
       <div class="meaning zh">坚毅，毅力</div><div class="example"><span lang="en">show grit under pressure</span><span class="zh">在压力下展现毅力</span></div>
       <a class="talk-link" href="#ted-02-line-4" title="定位到演讲原文"><span class="talk-number">TED 02</span>
         <span lang="en">Grit: The power of passion and perseverance</span></a></li></ul>
   <p class="empty" hidden>没找到匹配的单词</p>
-  <div class="credit">英语词频排名来自 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener noreferrer">ECDICT</a>，数字越小越常见。片段次数只统计两段听写的英文原文。</div>
+  <div class="credit">英语词频排名来自 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener noreferrer">ECDICT</a>，数字越小越常见。</div>
 </section>
 </main>
 <script>
@@ -403,7 +402,7 @@ const query = book.querySelector('input');
 const order = book.querySelector('select');
 const sortInfo = book.querySelector('.sort-info');
 const byName = (a,b)=>a.querySelector('strong').textContent.localeCompare(b.querySelector('strong').textContent,'en');
-const stat = (row,field)=>Number(row.querySelector('.term').dataset[field]);
+const wordRank = row=>Number(row.querySelector('.term').dataset.rank)||Infinity;
 const searchText = new Map(entries.map(row=>[row,
   [...row.querySelectorAll('strong,.meaning,.example,.ipa')].map(el=>el.textContent).join(' ').toLowerCase()
 ]));
@@ -423,10 +422,8 @@ query.addEventListener('input',()=>{filterWords(); window.scrollTo(0,0)});
 order.onchange=()=>{
   const items=entries.slice();
   if (order.value==='abc') items.sort(byName);
-  if (order.value==='freq') items.sort((a,b)=>
-      (stat(a,'rank')||Infinity)-(stat(b,'rank')||Infinity)||byName(a,b));
-  if (order.value==='count') items.sort((a,b)=>stat(b,'count')-stat(a,'count')||byName(a,b));
-  sortInfo.textContent=({freq:'常见词优先',count:'出现次数从多到少'})[order.value]||'';
+  if (order.value==='freq') items.sort((a,b)=>wordRank(a)-wordRank(b)||byName(a,b));
+  sortInfo.textContent=order.value==='freq'?'常见词优先':'';
   wordList.replaceChildren(...items);
   window.scrollTo(0,0);
 };
