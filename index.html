@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TED 原声听写 · 我的复习册</title>
+<meta name="theme-color" content="#f7f5ef">
+<meta name="apple-mobile-web-app-title" content="TED 精听">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="./wave.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./touch.png">
+<style>
+:root{color-scheme:light;--ink:#172e2c;--accent:#aa462c;--paper:#f7f5ef;--deep:#153e39;--quiet:#566c67}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1230px;margin:auto;padding:clamp(23px,4vw,52px) clamp(20px,4vw,48px) 54px}
+header,.identity,.tools,.times,.player,h1{display:flex;align-items:center}
+header{justify-content:space-between;margin:0 0 27px}
+h1{font-size:23px;letter-spacing:.01em;font-weight:660;gap:13px;margin:0}
+.brand{background:var(--deep);height:40px;width:40px;border-radius:50%;padding:8px;color:#ffcea2}
+time{font-size:13px;letter-spacing:.09em;color:var(--quiet);font-variant-numeric:tabular-nums}
+.library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+article{min-width:0;padding:clamp(22px,2.7vw,35px);border:1px solid #dedfd6;background:#fffefa;border-radius:19px;box-shadow:0 4px 10px rgba(38,52,35,.025),0 1px 2px rgba(38,52,35,.02)}
+.identity{font-size:14px;color:var(--quiet);font-weight:500;gap:12px}
+.number{color:var(--accent);font-weight:700;letter-spacing:.1em;font-size:12px}
+.dot{width:3px;height:3px;border-radius:50%;background:#aab7ae}
+h2{font:600 clamp(27px,2.63vw,33px)/1.14 Georgia,"Times New Roman",serif;letter-spacing:-.027em;margin:15px 0 23px;min-height:2.28em;text-wrap:balance}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:1px}
+button,select{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button,select,input{touch-action:manipulation}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #c56c36;outline-offset:3px}
+button,select{-webkit-tap-highlight-color:transparent}
+svg{display:block}
+audio{width:100%}
+[hidden]{display:none!important}
+.player{background:var(--deep);color:white;border-radius:13px;min-height:90px;padding:14px 16px 14px 19px;gap:18px}
+.play{width:45px;height:45px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fff6e9;color:var(--deep);transition:background .15s}
+.play:hover{background:#ffcea2}
+.play svg{width:24px;height:24px}
+.pause,.playing .tri{display:none}
+.playing .pause{display:inline}
+.middle{flex:1;min-width:0}
+.timeline{position:relative;height:40px}
+.timeline svg,.timeline input{width:100%;height:100%;position:absolute;inset:0}
+.timeline input{opacity:0;cursor:pointer;margin:0}
+.timeline:focus-within{outline:1px solid #ffce96;outline-offset:2px}
+.times{justify-content:space-between;letter-spacing:.02em;color:#d3e2de;font-size:11px;font-variant-numeric:tabular-nums;margin-top:2px}
+.tools{flex-direction:column;gap:2px;justify-content:center;min-width:43px}
+select,.loop{font:600 12px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;text-align:center;text-align-last:center;height:28px;width:48px;appearance:none;-webkit-appearance:none;border-radius:7px;display:grid;place-items:center}
+select{background:#ffffff18}option{color:var(--ink);background:#fffefa}
+.loop svg{height:18px;width:18px}
+.loop[aria-pressed=true]{color:#ffce96;background:#ffffff1a}
+.tools>*:hover{background:#ffffff25}
+.passage{font:normal clamp(18px,1.7vw,21px)/1.56 Georgia,"Times New Roman",serif;letter-spacing:.002em;margin-top:25px;color:#203632}
+p{margin:0}
+p+p{margin-top:12px}
+.line{display:block;text-align:left;line-height:inherit;width:100%;border-radius:6px;transition:background .14s,box-shadow .14s}
+.line:hover{background:#f2f3ed;box-shadow:0 0 0 5px #f2f3ed}
+.line.current{background:#ffefd6;box-shadow:0 0 0 5px #ffefd6;color:#3d3026}
+@media(max-width:900px){main{max-width:700px}.library{grid-template-columns:1fr;gap:20px}h2{min-height:0;font-size:30px}.passage{font-size:20px}}
+@media(max-width:550px){main{padding:23px 14px 32px}header{margin:0 5px 20px}h1{font-size:19px;gap:9px}.brand{height:34px;width:34px;padding:7px}time{font-size:11px;letter-spacing:.045em}article{padding:22px 19px 25px;border-radius:16px}h2{font-size:27px;margin:14px 0 19px}.identity{font-size:13px;gap:9px}.passage{font-size:18px;line-height:1.56;margin-top:21px}.player{min-height:80px;padding:11px;gap:11px}.play{width:39px;height:39px}.timeline{height:34px}.tools{gap:0}.tools>*{width:45px}.number{font-size:11px}}
+@media print{body{background:white}main{padding:0}article{background:white;border:none;box-shadow:none;padding:12px;break-inside:avoid}.library{grid-template-columns:1fr;gap:5px}h2{font-size:18pt;min-height:0;margin:6px 0}.passage{font-size:12pt;line-height:1.35;margin-top:10px}p+p{margin-top:5px}.player,audio{display:none}.line.current{box-shadow:none;background:none}header{margin-bottom:10px}}
+
+.page-tools,#showZh{display:flex;align-items:center}
+.page-tools{gap:24px}
+#showZh{gap:9px;min-height:36px;color:var(--quiet);font:500 14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;border-radius:6px}
+#showZh i{background:#acb8b2;width:34px;height:20px;border-radius:15px;padding:3px}
+#showZh i:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:white;transition:transform .15s}
+#showZh[aria-pressed=true] i{background:var(--deep)}
+#showZh[aria-pressed=true] i:before{transform:translateX(14px)}
+.play .stop,.play.single-active .pause,.english-only .zh{display:none}
+.play.single-active .stop{display:block}
+.en,.zh{display:block}
+.zh{font:400 15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#526966;letter-spacing:.01em;margin-top:4px;text-wrap:pretty}
+.line.current .zh{color:#72502e}
+.passage p{break-inside:avoid}
+.passage p+p{margin-top:15px;padding-top:15px;border-top:1px solid #e8e9e2}
+.english-only .passage p+p{border:0;margin-top:12px;padding-top:0}
+@media(max-width:580px){.page-tools{gap:0}.page-tools time{display:none}#showZh{font-size:13px;gap:7px}.zh{font-size:14px;line-height:1.65}.passage p+p{margin-top:13px;padding-top:13px}}
+@media print{#showZh{display:none}.zh{font-size:10pt;line-height:1.4;margin-top:2px}.passage p+p{margin-top:5px;padding-top:4px}}
+
+html{-webkit-text-size-adjust:100%}
+main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+#showZh{min-height:44px;font-size:.875rem}
+.times,.number{font-size:.75rem}
+.passage{font-size:clamp(1.125rem,1.7vw,1.3125rem)}
+.zh{font-size:1rem}
+.line{user-select:text;-webkit-user-select:text}
+.tools{gap:0}
+.tools>*{height:36px;width:66px;font-size:.875rem}
+.tools select{text-align-last:center;padding-right:13px;background:#ffffff18 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='m1 1 4.5 4.5L10 1' stroke='white' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 6px center}
+.loop svg{width:21px;height:21px}
+.player{padding-block:10px}
+.notice{margin-top:12px;color:#922e10;font-size:1rem}
+nav{display:none}
+@media screen and (max-width:900px){
+  header{margin-bottom:14px}
+  nav{display:flex;gap:4px;padding:4px;background:#e7eae2;border-radius:15px;margin-bottom:16px}
+  nav button{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;border-radius:12px;font-size:1rem;font-weight:600;color:var(--quiet);padding:0 10px}
+  nav button[aria-pressed=true]{color:var(--deep);background:#fffefa;box-shadow:0 1px 4px #24483a22}
+  nav b{font-size:.8125rem;color:inherit;font-variant-numeric:tabular-nums}
+  nav button[aria-pressed=true] b{color:var(--accent)}
+  nav span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .switched article:not(.selected){display:none}
+  .switched .identity .number,.switched .identity .dot{display:none}
+  .identity{font-size:.875rem}
+  .player{position:sticky;top:max(6px,env(safe-area-inset-top));z-index:2;box-shadow:0 0 0 6px #fffefa}
+  .play{height:44px;width:44px}
+  .timeline{height:44px}
+  .tools>*{height:41px}
+  .player{padding:6px 10px;gap:12px}
+  .line{scroll-margin:118px 0}
+  h2{margin-top:9px;font-size:clamp(1.57rem,6.6vw,1.875rem)}
+  .passage{font-size:1.1875rem}
+}
+@media screen and (max-width:550px){
+  main{padding-top:12px}
+  header{margin-bottom:10px}
+  .player{margin-inline:-4px}
+  .brand{width:32px;height:32px}
+  .passage{margin-top:20px}
+  .zh{margin-top:6px}
+}
+@media screen and (max-width:355px){
+  h1{font-size:1.0625rem;gap:6px}
+  .page-tools span{font-size:.8125rem}
+  .player{gap:7px}
+  article{padding-inline:15px}
+}
+@media(hover:none){.line:hover:not(.current){background:none;box-shadow:none}}
+@media print{nav,.notice{display:none}}
+
+#changeView{font-weight:600;color:var(--deep);display:flex;align-items:center;gap:7px;font-size:.9375rem;padding:0 14px;min-height:42px;background:#e4e9df;border-radius:12px}
+#changeView:hover{background:#dce4d7;text-decoration:none}
+#wordCount{white-space:nowrap;font:500 .9375rem/1.2 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--quiet);letter-spacing:0}
+body:not(.is-book) .audioIcon,.is-book .bookIcon,.is-book nav,.is-book .library{display:none}
+.notebook{background:#fffefa;border-radius:19px;border:1px solid #dedfd6;padding:0 clamp(22px,2.7vw,35px) 8px}
+.filters,.search,.notebook li,.term{display:flex;align-items:center}
+.filters{position:sticky;top:0;background:#fffefa;gap:18px;padding:22px 0;border-bottom:1px solid #dedfd6}
+.search{gap:10px;flex:1;color:var(--quiet);padding:0 12px;border-radius:10px;border:1px solid #d9ded4;min-width:0;background:white}
+.search:focus-within{outline:2px solid var(--deep)}
+.search input{line-height:1.3;min-width:0;flex:1;color:var(--ink);height:44px;font:inherit;font-size:1rem;border:none;outline:none;background:none;padding:0}
+.search input::placeholder{color:#65756f}
+.filters select{padding:0 19px 0 4px;min-width:98px;height:44px;font-size:.9375rem;text-align-last:center;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' stroke='%23153e39' stroke-width='1.7' fill='none'/%3E%3C/svg%3E") no-repeat right 4px center}
+.notebook ul{margin:0;padding:0;list-style:none}
+.notebook li{padding:1.375rem 0;gap:2rem;line-height:1.45}
+.notebook li:not(:last-child){border-bottom:1px solid #e8e9e2}
+.term{align-items:flex-start;flex-direction:column;flex:0 0 27%;flex-wrap:wrap;gap:3px}
+.term strong{font:600 1.5rem/1.25 Georgia,serif;letter-spacing:-.018em;color:var(--deep);overflow-wrap:anywhere}
+.ipa{font:400 1rem/1.5 "Helvetica Neue",Arial,sans-serif;color:var(--quiet)}
+.notebook .meaning{flex:0 0 25%;color:var(--ink);margin:0}
+.example{font:1.1875rem/1.4 Georgia,serif;flex:1}
+.example .zh{margin:3px 0 0}
+.empty{padding:54px 0;text-align:center;color:var(--quiet)}
+@media(max-width:900px){
+  .term{flex-direction:row;align-items:baseline;column-gap:12px}
+  .notebook li{display:block;padding:18px 0}
+  .notebook .meaning{margin:5px 0}
+  .example{border-left:2px solid #cfdbcf;margin-top:10px;padding-left:12px}
+  .example .zh{margin-top:2px}
+  .page-tools{gap:14px}
+  #changeView{min-height:40px;padding:0 10px;font-size:.875rem}
+}
+@media(max-width:580px){
+  header{margin-inline:1px}
+  .long-label{display:none}
+  .page-tools{gap:11px}
+  #changeView{padding:0 8px;gap:5px}
+  .notebook{padding:0 17px 5px;border-radius:16px}
+  .filters{padding:13px 0;gap:7px}
+  .search{padding:0 8px;gap:6px}
+  .filters select{font-size:.875rem;min-width:80px;padding-left:0;padding-right:14px;background-position:right 1px center}
+  .term strong{font-size:1.4375rem}
+}
+@media(max-width:374px){
+  .page-tools{gap:8px}
+  #changeView svg{display:none}
+  .search svg{display:none}
+  .notebook{padding-inline:12px}
+  h1{font-size:1.0625rem;gap:6px}
+  #wordCount{font-size:.8125rem}
+}
+@media print{#changeView,.filters{display:none}.notebook li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1><svg viewBox="0 0 24 24" class="brand" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M2 10v4 M7 6v12 M12 2v20 M17 7v10 M22 10v4"/></svg><span id="pageTitle">TED 原声听写</span><small id="wordCount" hidden aria-live="polite"></small></h1>
+<div class="page-tools"><button type="button" id="showZh" aria-pressed="true" hidden><span>中文<span class="long-label">译文</span></span><i aria-hidden="true"></i></button><a id="changeView" href="#words">
+  <svg width="19" height="19" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24">
+    <path class="bookIcon" d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+    <path class="audioIcon" d="M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v7H5q-2 0-2-2zm18 0h-4v7h2q2 0 2-2z"/>
+  </svg><span>生词本</span></a></div>
+</header>
+<nav aria-label="选择听写材料" hidden><button type="button" aria-controls="ted-02" aria-pressed="false"><b>02</b><span lang="en">Grit</span></button><button type="button" aria-controls="ted-01" aria-pressed="false"><b>01</b><span lang="en">30 days</span></button></nav>
+<div class="library">
+<article id="ted-02" aria-labelledby="title2">
+      <div class="identity"><span class="number">TED &nbsp;02</span><span class="dot"></span><span>Angela Lee Duckworth</span></div>
+      <h2 lang="en" id="title2"><a title="前往 TED 原演讲" href="https://www.ted.com/talks/angela_lee_duckworth_grit_the_power_of_passion_and_perseverance?t=156" target="_blank" rel="noopener noreferrer">Grit: The power of passion and perseverance</a></h2>
+      <audio controls preload="none" aria-label="Angela Lee Duckworth 完整听写录音" src="./audio/ted-02-95248210.wav"></audio>
+      <div class="player" hidden>
+       <button class="play" type="button" title="播放" aria-label="播放"><svg viewBox="0 0 24 24" fill="currentColor"><path class="tri" d="M7 4.8Q7 3.4 8.3 4.2L20 11.3Q21.2 12 20 12.7L8.3 19.8Q7 20.6 7 19.2Z"/><path class="stop" d="M6 6h12v12H6z"/><path class="pause" d="M5 5h5v14H5zm9 0h5v14h-5z"/></svg></button>
+       <div class="middle">
+        <div class="timeline">
+          <svg viewBox="0 0 464 42" preserveAspectRatio="none" aria-hidden="true"><defs><g id="wave2"><rect x="0.6" y="19.005" height="3.99" width="2.8" rx="1.4"/><rect x="4.6" y="18.884999999999998" height="4.23" width="2.8" rx="1.4"/><rect x="8.6" y="13.765" height="14.47" width="2.8" rx="1.4"/><rect x="12.6" y="4.725000000000001" height="32.55" width="2.8" rx="1.4"/><rect x="16.6" y="7.359999999999999" height="27.28" width="2.8" rx="1.4"/><rect x="20.6" y="3.4200000000000017" height="35.16" width="2.8" rx="1.4"/><rect x="24.6" y="8.975" height="24.05" width="2.8" rx="1.4"/><rect x="28.6" y="12.055" height="17.89" width="2.8" rx="1.4"/><rect x="32.6" y="8.555" height="24.89" width="2.8" rx="1.4"/><rect x="36.6" y="12.07" height="17.86" width="2.8" rx="1.4"/><rect x="40.6" y="10.02" height="21.96" width="2.8" rx="1.4"/><rect x="44.6" y="11.235" height="19.53" width="2.8" rx="1.4"/><rect x="48.6" y="17.73" height="6.54" width="2.8" rx="1.4"/><rect x="52.6" y="19.05" height="3.9" width="2.8" rx="1.4"/><rect x="56.6" y="19.075" height="3.85" width="2.8" rx="1.4"/><rect x="60.6" y="18.895" height="4.21" width="2.8" rx="1.4"/><rect x="64.6" y="18.97" height="4.06" width="2.8" rx="1.4"/><rect x="68.6" y="13.475" height="15.05" width="2.8" rx="1.4"/><rect x="72.6" y="3.34" height="35.32" width="2.8" rx="1.4"/><rect x="76.6" y="10.735" height="20.53" width="2.8" rx="1.4"/><rect x="80.6" y="8.11" height="25.78" width="2.8" rx="1.4"/><rect x="84.6" y="8.91" height="24.18" width="2.8" rx="1.4"/><rect x="88.6" y="11.68" height="18.64" width="2.8" rx="1.4"/><rect x="92.6" y="12.62" height="16.76" width="2.8" rx="1.4"/><rect x="96.6" y="9.01" height="23.98" width="2.8" rx="1.4"/><rect x="100.6" y="12.41" height="17.18" width="2.8" rx="1.4"/><rect x="104.6" y="17.015" height="7.97" width="2.8" rx="1.4"/><rect x="108.6" y="18.89" height="4.22" width="2.8" rx="1.4"/><rect x="112.6" y="18.490000000000002" height="5.02" width="2.8" rx="1.4"/><rect x="116.6" y="10.725" height="20.55" width="2.8" rx="1.4"/><rect x="120.6" y="13.309999999999999" height="15.38" width="2.8" rx="1.4"/><rect x="124.6" y="9.74" height="22.52" width="2.8" rx="1.4"/><rect x="128.6" y="10.965" height="20.07" width="2.8" rx="1.4"/><rect x="132.6" y="10.025" height="21.95" width="2.8" rx="1.4"/><rect x="136.6" y="10.19" height="21.62" width="2.8" rx="1.4"/><rect x="140.6" y="8.835" height="24.33" width="2.8" rx="1.4"/><rect x="144.6" y="13.254999999999999" height="15.49" width="2.8" rx="1.4"/><rect x="148.6" y="12.48" height="17.04" width="2.8" rx="1.4"/><rect x="152.6" y="13.75" height="14.5" width="2.8" rx="1.4"/><rect x="156.6" y="18.54" height="4.92" width="2.8" rx="1.4"/><rect x="160.6" y="19.095" height="3.81" width="2.8" rx="1.4"/><rect x="164.6" y="18.765" height="4.47" width="2.8" rx="1.4"/><rect x="168.6" y="14.58" height="12.84" width="2.8" rx="1.4"/><rect x="172.6" y="13.205" height="15.59" width="2.8" rx="1.4"/><rect x="176.6" y="2.0" height="38.0" width="2.8" rx="1.4"/><rect x="180.6" y="11.15" height="19.7" width="2.8" rx="1.4"/><rect x="184.6" y="11.485" height="19.03" width="2.8" rx="1.4"/><rect x="188.6" y="12.39" height="17.22" width="2.8" rx="1.4"/><rect x="192.6" y="10.705" height="20.59" width="2.8" rx="1.4"/><rect x="196.6" y="13.465" height="15.07" width="2.8" rx="1.4"/><rect x="200.6" y="15.605" height="10.79" width="2.8" rx="1.4"/><rect x="204.6" y="18.83" height="4.34" width="2.8" rx="1.4"/><rect x="208.6" y="18.705" height="4.59" width="2.8" rx="1.4"/><rect x="212.6" y="16.96" height="8.08" width="2.8" rx="1.4"/><rect x="216.6" y="13.115" height="15.77" width="2.8" rx="1.4"/><rect x="220.6" y="10.48" height="21.04" width="2.8" rx="1.4"/><rect x="224.6" y="12.735" height="16.53" width="2.8" rx="1.4"/><rect x="228.6" y="10.125" height="21.75" width="2.8" rx="1.4"/><rect x="232.6" y="11.91" height="18.18" width="2.8" rx="1.4"/><rect x="236.6" y="18.2" height="5.6" width="2.8" rx="1.4"/><rect x="240.6" y="18.88" height="4.24" width="2.8" rx="1.4"/><rect x="244.6" y="18.925" height="4.15" width="2.8" rx="1.4"/><rect x="248.6" y="12.425" height="17.15" width="2.8" rx="1.4"/><rect x="252.6" y="11.595" height="18.81" width="2.8" rx="1.4"/><rect x="256.6" y="9.36" height="23.28" width="2.8" rx="1.4"/><rect x="260.6" y="7.545" height="26.91" width="2.8" rx="1.4"/><rect x="264.6" y="17.56" height="6.88" width="2.8" rx="1.4"/><rect x="268.6" y="18.825" height="4.35" width="2.8" rx="1.4"/><rect x="272.6" y="18.955" height="4.09" width="2.8" rx="1.4"/><rect x="276.6" y="12.505" height="16.99" width="2.8" rx="1.4"/><rect x="280.6" y="8.765" height="24.47" width="2.8" rx="1.4"/><rect x="284.6" y="9.225" height="23.55" width="2.8" rx="1.4"/><rect x="288.6" y="10.75" height="20.5" width="2.8" rx="1.4"/><rect x="292.6" y="10.775" height="20.45" width="2.8" rx="1.4"/><rect x="296.6" y="13.495000000000001" height="15.01" width="2.8" rx="1.4"/><rect x="300.6" y="17.7" height="6.6" width="2.8" rx="1.4"/><rect x="304.6" y="18.905" height="4.19" width="2.8" rx="1.4"/><rect x="308.6" y="19.09" height="3.82" width="2.8" rx="1.4"/><rect x="312.6" y="18.955" height="4.09" width="2.8" rx="1.4"/><rect x="316.6" y="19.035" height="3.93" width="2.8" rx="1.4"/><rect x="320.6" y="13.5" height="15.0" width="2.8" rx="1.4"/><rect x="324.6" y="12.275" height="17.45" width="2.8" rx="1.4"/><rect x="328.6" y="12.49" height="17.02" width="2.8" rx="1.4"/><rect x="332.6" y="11.14" height="19.72" width="2.8" rx="1.4"/><rect x="336.6" y="15.45" height="11.1" width="2.8" rx="1.4"/><rect x="340.6" y="18.91" height="4.18" width="2.8" rx="1.4"/><rect x="344.6" y="19.015" height="3.97" width="2.8" rx="1.4"/><rect x="348.6" y="18.925" height="4.15" width="2.8" rx="1.4"/><rect x="352.6" y="18.835" height="4.33" width="2.8" rx="1.4"/><rect x="356.6" y="18.725" height="4.55" width="2.8" rx="1.4"/><rect x="360.6" y="18.78" height="4.44" width="2.8" rx="1.4"/><rect x="364.6" y="18.195" height="5.61" width="2.8" rx="1.4"/><rect x="368.6" y="5.475" height="31.05" width="2.8" rx="1.4"/><rect x="372.6" y="11.4" height="19.2" width="2.8" rx="1.4"/><rect x="376.6" y="15.205" height="11.59" width="2.8" rx="1.4"/><rect x="380.6" y="6.465" height="29.07" width="2.8" rx="1.4"/><rect x="384.6" y="9.655" height="22.69" width="2.8" rx="1.4"/><rect x="388.6" y="9.765" height="22.47" width="2.8" rx="1.4"/><rect x="392.6" y="10.15" height="21.7" width="2.8" rx="1.4"/><rect x="396.6" y="15.455" height="11.09" width="2.8" rx="1.4"/><rect x="400.6" y="10.305" height="21.39" width="2.8" rx="1.4"/><rect x="404.6" y="11.065" height="19.87" width="2.8" rx="1.4"/><rect x="408.6" y="12.015" height="17.97" width="2.8" rx="1.4"/><rect x="412.6" y="13.895" height="14.21" width="2.8" rx="1.4"/><rect x="416.6" y="17.535" height="6.93" width="2.8" rx="1.4"/><rect x="420.6" y="8.61" height="24.78" width="2.8" rx="1.4"/><rect x="424.6" y="3.66" height="34.68" width="2.8" rx="1.4"/><rect x="428.6" y="7.875" height="26.25" width="2.8" rx="1.4"/><rect x="432.6" y="10.33" height="21.34" width="2.8" rx="1.4"/><rect x="436.6" y="7.775" height="26.45" width="2.8" rx="1.4"/><rect x="440.6" y="15.615" height="10.77" width="2.8" rx="1.4"/><rect x="444.6" y="12.115" height="17.77" width="2.8" rx="1.4"/><rect x="448.6" y="12.025" height="17.95" width="2.8" rx="1.4"/><rect x="452.6" y="13.91" height="14.18" width="2.8" rx="1.4"/><rect x="456.6" y="16.545" height="8.91" width="2.8" rx="1.4"/><rect x="460.6" y="18.990000000000002" height="4.02" width="2.8" rx="1.4"/></g><clipPath id="clip2"><rect class="progress" height="42" width="0"/></clipPath></defs>
+          <use href="#wave2" fill="#86a7a1"/><use href="#wave2" fill="#ffce96" clip-path="url(#clip2)"/></svg>
+          <input class="seek" aria-label="播放进度" type="range" min="0" max="22.35" step="0.01" value="0"/>
+        </div>
+        <div class="times"><span class="now">0:00</span><span>0:22</span></div>
+       </div>
+       <div class="tools">
+        <select title="播放速度" aria-label="播放速度"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1.0×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option></select>
+        <button type="button" class="loop" title="整段循环" aria-label="整段循环" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m16 2 3 3-3 3M19 5H8a5 5 0 0 0-5 5v1m5 11-3-3 3-3m-3 3h11a5 5 0 0 0 5-5v-1"/></svg></button>
+       </div>
+      </div>
+      <div class="notice" hidden role="status">音频加载失败，请检查网络后再点一次。</div>
+      <div class="passage" lang="zh-CN"><p><button type="button" class="line" data-start="0" title="只播放这一句"><span class="en" lang="en">In all those very different contexts, one characteristic emerged as a significant predictor of success.</span><span class="zh" lang="zh-CN">在这些截然不同的情境中，我们发现，有一种特质能显著预测一个人能否成功。</span></button></p><p><button type="button" class="line" data-start="7.79" title="只播放这一句"><span class="en" lang="en">And it wasn't social intelligence.</span><span class="zh" lang="zh-CN">这种特质并不是社交智力。</span></button></p><p><button type="button" class="line" data-start="9.98" title="只播放这一句"><span class="en" lang="en">It wasn't good looks, physical health, and it wasn't IQ.</span><span class="zh" lang="zh-CN">出众的外貌、健康的体魄和高智商，也都不是答案。</span></button></p><p><button type="button" class="line" data-start="14.89" title="只播放这一句"><span class="en" lang="en">It was grit.</span><span class="zh" lang="zh-CN">答案是坚毅。</span></button></p><p><button type="button" class="line" data-start="16.65" title="只播放这一句"><span class="en" lang="en">Grit is passion and perseverance for very long-term goals.</span><span class="zh" lang="zh-CN">坚毅，就是对长远目标始终怀有热情，并为之坚持不懈。</span></button></p></div>
+    </article>
+<article id="ted-01" aria-labelledby="title1">
+      <div class="identity"><span class="number">TED &nbsp;01</span><span class="dot"></span><span>Matt Cutts</span></div>
+      <h2 lang="en" id="title1"><a title="前往 TED 原演讲" href="https://www.ted.com/talks/matt_cutts_try_something_new_for_30_days?t=34" target="_blank" rel="noopener noreferrer">Try something new for 30 days</a></h2>
+      <audio controls preload="none" aria-label="Matt Cutts 完整听写录音" src="./audio/ted-01-1f9a49d0.wav"></audio>
+      <div class="player" hidden>
+       <button class="play" type="button" title="播放" aria-label="播放"><svg viewBox="0 0 24 24" fill="currentColor"><path class="tri" d="M7 4.8Q7 3.4 8.3 4.2L20 11.3Q21.2 12 20 12.7L8.3 19.8Q7 20.6 7 19.2Z"/><path class="stop" d="M6 6h12v12H6z"/><path class="pause" d="M5 5h5v14H5zm9 0h5v14h-5z"/></svg></button>
+       <div class="middle">
+        <div class="timeline">
+          <svg viewBox="0 0 464 42" preserveAspectRatio="none" aria-hidden="true"><defs><g id="wave1"><rect x="0.6" y="18.645" height="4.71" width="2.8" rx="1.4"/><rect x="4.6" y="8.795" height="24.41" width="2.8" rx="1.4"/><rect x="8.6" y="7.385" height="27.23" width="2.8" rx="1.4"/><rect x="12.6" y="5.744999999999999" height="30.51" width="2.8" rx="1.4"/><rect x="16.6" y="5.845000000000001" height="30.31" width="2.8" rx="1.4"/><rect x="20.6" y="5.164999999999999" height="31.67" width="2.8" rx="1.4"/><rect x="24.6" y="5.545" height="30.91" width="2.8" rx="1.4"/><rect x="28.6" y="6.765000000000001" height="28.47" width="2.8" rx="1.4"/><rect x="32.6" y="8.275" height="25.45" width="2.8" rx="1.4"/><rect x="36.6" y="6.965" height="28.07" width="2.8" rx="1.4"/><rect x="40.6" y="7.960000000000001" height="26.08" width="2.8" rx="1.4"/><rect x="44.6" y="8.315" height="25.37" width="2.8" rx="1.4"/><rect x="48.6" y="13.68" height="14.64" width="2.8" rx="1.4"/><rect x="52.6" y="14.675" height="12.65" width="2.8" rx="1.4"/><rect x="56.6" y="18.4" height="5.2" width="2.8" rx="1.4"/><rect x="60.6" y="18.69" height="4.62" width="2.8" rx="1.4"/><rect x="64.6" y="18.67" height="4.66" width="2.8" rx="1.4"/><rect x="68.6" y="12.735" height="16.53" width="2.8" rx="1.4"/><rect x="72.6" y="5.85" height="30.3" width="2.8" rx="1.4"/><rect x="76.6" y="8.075" height="25.85" width="2.8" rx="1.4"/><rect x="80.6" y="5.98" height="30.04" width="2.8" rx="1.4"/><rect x="84.6" y="16.22" height="9.56" width="2.8" rx="1.4"/><rect x="88.6" y="10.21" height="21.58" width="2.8" rx="1.4"/><rect x="92.6" y="4.385000000000002" height="33.23" width="2.8" rx="1.4"/><rect x="96.6" y="4.989999999999998" height="32.02" width="2.8" rx="1.4"/><rect x="100.6" y="6.57" height="28.86" width="2.8" rx="1.4"/><rect x="104.6" y="13.344999999999999" height="15.31" width="2.8" rx="1.4"/><rect x="108.6" y="6.49" height="29.02" width="2.8" rx="1.4"/><rect x="112.6" y="5.164999999999999" height="31.67" width="2.8" rx="1.4"/><rect x="116.6" y="2.0" height="38.0" width="2.8" rx="1.4"/><rect x="120.6" y="8.195" height="25.61" width="2.8" rx="1.4"/><rect x="124.6" y="8.49" height="25.02" width="2.8" rx="1.4"/><rect x="128.6" y="5.1850000000000005" height="31.63" width="2.8" rx="1.4"/><rect x="132.6" y="12.285" height="17.43" width="2.8" rx="1.4"/><rect x="136.6" y="18.4" height="5.2" width="2.8" rx="1.4"/><rect x="140.6" y="18.305" height="5.39" width="2.8" rx="1.4"/><rect x="144.6" y="12.41" height="17.18" width="2.8" rx="1.4"/><rect x="148.6" y="8.975" height="24.05" width="2.8" rx="1.4"/><rect x="152.6" y="5.470000000000001" height="31.06" width="2.8" rx="1.4"/><rect x="156.6" y="13.295" height="15.41" width="2.8" rx="1.4"/><rect x="160.6" y="9.51" height="22.98" width="2.8" rx="1.4"/><rect x="164.6" y="11.91" height="18.18" width="2.8" rx="1.4"/><rect x="168.6" y="7.925000000000001" height="26.15" width="2.8" rx="1.4"/><rect x="172.6" y="11.515" height="18.97" width="2.8" rx="1.4"/><rect x="176.6" y="8.91" height="24.18" width="2.8" rx="1.4"/><rect x="180.6" y="6.279999999999999" height="29.44" width="2.8" rx="1.4"/><rect x="184.6" y="13.85" height="14.3" width="2.8" rx="1.4"/><rect x="188.6" y="18.515" height="4.97" width="2.8" rx="1.4"/><rect x="192.6" y="18.6" height="4.8" width="2.8" rx="1.4"/><rect x="196.6" y="18.18" height="5.64" width="2.8" rx="1.4"/><rect x="200.6" y="7.279999999999999" height="27.44" width="2.8" rx="1.4"/><rect x="204.6" y="6.42" height="29.16" width="2.8" rx="1.4"/><rect x="208.6" y="5.85" height="30.3" width="2.8" rx="1.4"/><rect x="212.6" y="4.449999999999999" height="33.1" width="2.8" rx="1.4"/><rect x="216.6" y="5.279999999999999" height="31.44" width="2.8" rx="1.4"/><rect x="220.6" y="7.365" height="27.27" width="2.8" rx="1.4"/><rect x="224.6" y="7.625" height="26.75" width="2.8" rx="1.4"/><rect x="228.6" y="9.03" height="23.94" width="2.8" rx="1.4"/><rect x="232.6" y="10.28" height="21.44" width="2.8" rx="1.4"/><rect x="236.6" y="8.145" height="25.71" width="2.8" rx="1.4"/><rect x="240.6" y="5.08" height="31.84" width="2.8" rx="1.4"/><rect x="244.6" y="8.705" height="24.59" width="2.8" rx="1.4"/><rect x="248.6" y="7.494999999999999" height="27.01" width="2.8" rx="1.4"/><rect x="252.6" y="17.240000000000002" height="7.52" width="2.8" rx="1.4"/><rect x="256.6" y="17.435" height="7.13" width="2.8" rx="1.4"/><rect x="260.6" y="6.335000000000001" height="29.33" width="2.8" rx="1.4"/><rect x="264.6" y="4.710000000000001" height="32.58" width="2.8" rx="1.4"/><rect x="268.6" y="5.039999999999999" height="31.92" width="2.8" rx="1.4"/><rect x="272.6" y="10.835" height="20.33" width="2.8" rx="1.4"/><rect x="276.6" y="9.275" height="23.45" width="2.8" rx="1.4"/><rect x="280.6" y="5.6899999999999995" height="30.62" width="2.8" rx="1.4"/><rect x="284.6" y="8.765" height="24.47" width="2.8" rx="1.4"/><rect x="288.6" y="17.56" height="6.88" width="2.8" rx="1.4"/><rect x="292.6" y="5.27" height="31.46" width="2.8" rx="1.4"/><rect x="296.6" y="4.824999999999999" height="32.35" width="2.8" rx="1.4"/><rect x="300.6" y="5.385" height="31.23" width="2.8" rx="1.4"/><rect x="304.6" y="11.785" height="18.43" width="2.8" rx="1.4"/><rect x="308.6" y="16.925" height="8.15" width="2.8" rx="1.4"/><rect x="312.6" y="8.215" height="25.57" width="2.8" rx="1.4"/><rect x="316.6" y="6.619999999999999" height="28.76" width="2.8" rx="1.4"/><rect x="320.6" y="9.25" height="23.5" width="2.8" rx="1.4"/><rect x="324.6" y="10.675" height="20.65" width="2.8" rx="1.4"/><rect x="328.6" y="12.86" height="16.28" width="2.8" rx="1.4"/><rect x="332.6" y="17.47" height="7.06" width="2.8" rx="1.4"/><rect x="336.6" y="18.695" height="4.61" width="2.8" rx="1.4"/><rect x="340.6" y="18.67" height="4.66" width="2.8" rx="1.4"/><rect x="344.6" y="18.725" height="4.55" width="2.8" rx="1.4"/><rect x="348.6" y="18.725" height="4.55" width="2.8" rx="1.4"/><rect x="352.6" y="17.06" height="7.88" width="2.8" rx="1.4"/><rect x="356.6" y="10.645" height="20.71" width="2.8" rx="1.4"/><rect x="360.6" y="3.8550000000000004" height="34.29" width="2.8" rx="1.4"/><rect x="364.6" y="4.065000000000001" height="33.87" width="2.8" rx="1.4"/><rect x="368.6" y="6.775" height="28.45" width="2.8" rx="1.4"/><rect x="372.6" y="15.665" height="10.67" width="2.8" rx="1.4"/><rect x="376.6" y="7.145" height="27.71" width="2.8" rx="1.4"/><rect x="380.6" y="5.43" height="31.14" width="2.8" rx="1.4"/><rect x="384.6" y="7.109999999999999" height="27.78" width="2.8" rx="1.4"/><rect x="388.6" y="5.845000000000001" height="30.31" width="2.8" rx="1.4"/><rect x="392.6" y="6.859999999999999" height="28.28" width="2.8" rx="1.4"/><rect x="396.6" y="4.105" height="33.79" width="2.8" rx="1.4"/><rect x="400.6" y="5.82" height="30.36" width="2.8" rx="1.4"/><rect x="404.6" y="8.32" height="25.36" width="2.8" rx="1.4"/><rect x="408.6" y="3.0249999999999986" height="35.95" width="2.8" rx="1.4"/><rect x="412.6" y="7.41" height="27.18" width="2.8" rx="1.4"/><rect x="416.6" y="5.25" height="31.5" width="2.8" rx="1.4"/><rect x="420.6" y="8.485" height="25.03" width="2.8" rx="1.4"/><rect x="424.6" y="7.975" height="26.05" width="2.8" rx="1.4"/><rect x="428.6" y="14.705" height="12.59" width="2.8" rx="1.4"/><rect x="432.6" y="17.759999999999998" height="6.48" width="2.8" rx="1.4"/><rect x="436.6" y="7.615" height="26.77" width="2.8" rx="1.4"/><rect x="440.6" y="6.965" height="28.07" width="2.8" rx="1.4"/><rect x="444.6" y="7.445" height="27.11" width="2.8" rx="1.4"/><rect x="448.6" y="8.875" height="24.25" width="2.8" rx="1.4"/><rect x="452.6" y="10.045" height="21.91" width="2.8" rx="1.4"/><rect x="456.6" y="13.865" height="14.27" width="2.8" rx="1.4"/><rect x="460.6" y="18.575" height="4.85" width="2.8" rx="1.4"/></g><clipPath id="clip1"><rect class="progress" height="42" width="0"/></clipPath></defs>
+          <use href="#wave1" fill="#86a7a1"/><use href="#wave1" fill="#ffce96" clip-path="url(#clip1)"/></svg>
+          <input class="seek" aria-label="播放进度" type="range" min="0" max="26.5" step="0.01" value="0"/>
+        </div>
+        <div class="times"><span class="now">0:00</span><span>0:26</span></div>
+       </div>
+       <div class="tools">
+        <select title="播放速度" aria-label="播放速度"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1.0×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option></select>
+        <button type="button" class="loop" title="整段循环" aria-label="整段循环" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m16 2 3 3-3 3M19 5H8a5 5 0 0 0-5 5v1m5 11-3-3 3-3m-3 3h11a5 5 0 0 0 5-5v-1"/></svg></button>
+       </div>
+      </div>
+      <div class="notice" hidden role="status">音频加载失败，请检查网络后再点一次。</div>
+      <div class="passage" lang="zh-CN"><p><button type="button" class="line" data-start="0.0" title="只播放这一句"><span class="en" lang="en">There's a few things that I learned while doing these 30-day challenges.</span><span class="zh" lang="zh-CN">参加这些为期 30 天的挑战，让我有了几点体会。</span></button></p><p><button type="button" class="line" data-start="3.53" title="只播放这一句"><span class="en" lang="en">The first was, instead of the months flying by, forgotten, the time was much more memorable.</span><span class="zh" lang="zh-CN">首先，以前几个月一晃就过去了，没留下什么印象，而现在，这段时光却格外难忘。</span></button></p><p><button type="button" class="line" data-start="10.92" title="只播放这一句"><span class="en" lang="en">This was part of a challenge I did to take a picture every day for a month.</span><span class="zh" lang="zh-CN">我曾挑战连续一个月每天拍一张照片，这就是其中一张。</span></button></p><p><button type="button" class="line" data-start="14.62" title="只播放这一句"><span class="en" lang="en">And I remember exactly where I was and what I was doing that day.</span><span class="zh" lang="zh-CN">我还清楚地记得那天我在哪儿、在做什么。</span></button></p><p><button type="button" class="line" data-start="19.82" title="只播放这一句"><span class="en" lang="en">I also noticed that as I started to do more and harder 30-day challenges, my self-confidence grew.</span><span class="zh" lang="zh-CN">我还发现，随着我参加的 30 天挑战越来越多、难度越来越大，我也越来越自信了。</span></button></p></div>
+    </article>
+</div>
+<section class="notebook" hidden aria-label="生词本">
+  <div class="filters">
+    <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+    <input type="search" autocomplete="off" spellcheck="false" placeholder="搜索单词、释义或例句" aria-label="搜索单词、释义或例句"></label>
+    <select aria-label="生词排序"><option value="new">最近加入</option><option value="abc">A – Z</option></select>
+  </div>
+  <ul><li><div class="term"><strong lang="en">perseverance</strong><span class="ipa" lang="en-US">/ˌpɝsəˈvɪrəns/</span></div>
+      <div class="meaning zh">坚持不懈，韧性</div><div class="example"><span lang="en">patience and perseverance</span><span class="zh">耐心与毅力</span></div></li>
+<li><div class="term"><strong lang="en">grit</strong><span class="ipa" lang="en-US">/ɡrɪt/</span></div>
+      <div class="meaning zh">坚毅，毅力</div><div class="example"><span lang="en">show grit under pressure</span><span class="zh">在压力下展现毅力</span></div></li>
+<li><div class="term"><strong lang="en">tension</strong><span class="ipa" lang="en-US">/ˈtenʃən/</span></div>
+      <div class="meaning zh">紧张，矛盾，张力</div><div class="example"><span lang="en">ease the tension</span><span class="zh">缓解紧张气氛</span></div></li>
+<li><div class="term"><strong lang="en">imminent</strong><span class="ipa" lang="en-US">/ˈɪmənənt/</span></div>
+      <div class="meaning zh">即将发生的，迫近的</div><div class="example"><span lang="en">an imminent threat</span><span class="zh">迫在眉睫的威胁</span></div></li>
+<li><div class="term"><strong lang="en">sketch</strong><span class="ipa" lang="en-US">/sketʃ/</span></div>
+      <div class="meaning zh">草图，简要概述</div><div class="example"><span lang="en">sketch out the main idea</span><span class="zh">简要阐述主要思路</span></div></li>
+<li><div class="term"><strong lang="en">fatigue</strong><span class="ipa" lang="en-US">/fəˈtiːɡ/</span></div>
+      <div class="meaning zh">疲劳，疲惫</div><div class="example"><span lang="en">mental fatigue</span><span class="zh">脑力疲劳</span></div></li>
+<li><div class="term"><strong lang="en">whim</strong><span class="ipa" lang="en-US">/wɪm/</span></div>
+      <div class="meaning zh">一时的念头，突发奇想</div><div class="example"><span lang="en">on a whim</span><span class="zh">一时兴起</span></div></li>
+<li><div class="term"><strong lang="en">reimburse</strong><span class="ipa" lang="en-US">/ˌriːɪmˈbɝs/</span></div>
+      <div class="meaning zh">报销，偿付</div><div class="example"><span lang="en">reimburse travel expenses</span><span class="zh">报销差旅费</span></div></li>
+<li><div class="term"><strong lang="en">revert</strong><span class="ipa" lang="en-US">/rɪˈvɝt/</span></div>
+      <div class="meaning zh">恢复，回到原状</div><div class="example"><span lang="en">revert to the original model</span><span class="zh">恢复使用原来的模型</span></div></li>
+<li><div class="term"><strong lang="en">itch</strong><span class="ipa" lang="en-US">/ɪtʃ/</span></div>
+      <div class="meaning zh">发痒，痒感</div><div class="example"><span lang="en">My eyes itch.</span><span class="zh">我的眼睛发痒。</span></div></li>
+<li><div class="term"><strong lang="en">exemplary</strong><span class="ipa" lang="en-US">/ɪɡˈzempləri/</span></div>
+      <div class="meaning zh">堪称典范的</div><div class="example"><span lang="en">exemplary work</span><span class="zh">堪称典范的工作</span></div></li>
+<li><div class="term"><strong lang="en">poignant</strong><span class="ipa" lang="en-US">/ˈpɔɪnjənt/</span></div>
+      <div class="meaning zh">令人伤感的，动人的</div><div class="example"><span lang="en">a poignant reminder</span><span class="zh">令人感慨的提醒</span></div></li>
+<li><div class="term"><strong lang="en">limp</strong><span class="ipa" lang="en-US">/lɪmp/</span></div>
+      <div class="meaning zh">跛行，一瘸一拐地走</div><div class="example"><span lang="en">limp off the field</span><span class="zh">一瘸一拐地离场</span></div></li>
+<li><div class="term"><strong lang="en">inadvertently</strong><span class="ipa" lang="en-US">/ˌɪnədˈvɝtəntli/</span></div>
+      <div class="meaning zh">无意中，不经意地</div><div class="example"><span lang="en">inadvertently introduce bias</span><span class="zh">无意中引入偏差</span></div></li>
+<li><div class="term"><strong lang="en">peripheral</strong><span class="ipa" lang="en-US">/pəˈrɪfərəl/</span></div>
+      <div class="meaning zh">外围的，次要的</div><div class="example"><span lang="en">a peripheral issue</span><span class="zh">一个次要问题</span></div></li>
+<li><div class="term"><strong lang="en">sturdy</strong><span class="ipa" lang="en-US">/ˈstɝdi/</span></div>
+      <div class="meaning zh">结实的，坚固的</div><div class="example"><span lang="en">a sturdy chair</span><span class="zh">一把结实的椅子</span></div></li>
+<li><div class="term"><strong lang="en">conform</strong><span class="ipa" lang="en-US">/kənˈfɔrm/</span></div>
+      <div class="meaning zh">符合，遵守</div><div class="example"><span lang="en">conform to a standard</span><span class="zh">符合某项标准</span></div></li>
+<li><div class="term"><strong lang="en">exemption</strong><span class="ipa" lang="en-US">/ɪɡˈzempʃən/</span></div>
+      <div class="meaning zh">豁免，免除</div><div class="example"><span lang="en">apply for an exemption</span><span class="zh">申请豁免</span></div></li>
+<li><div class="term"><strong lang="en">friction</strong><span class="ipa" lang="en-US">/ˈfrɪkʃən/</span></div>
+      <div class="meaning zh">摩擦，分歧</div><div class="example"><span lang="en">reduce friction between teams</span><span class="zh">减少团队间的摩擦</span></div></li>
+<li><div class="term"><strong lang="en">precede</strong><span class="ipa" lang="en-US">/prɪˈsiːd/</span></div>
+      <div class="meaning zh">在……之前发生</div><div class="example"><span lang="en">A precedes B.</span><span class="zh">A 先于 B 发生。</span></div></li>
+<li><div class="term"><strong lang="en">aisle</strong><span class="ipa" lang="en-US">/aɪl/</span></div>
+      <div class="meaning zh">座位间的过道</div><div class="example"><span lang="en">an aisle seat</span><span class="zh">靠过道的座位</span></div></li>
+<li><div class="term"><strong lang="en">shrug</strong><span class="ipa" lang="en-US">/ʃrʌɡ/</span></div>
+      <div class="meaning zh">耸肩</div><div class="example"><span lang="en">shrug your shoulders</span><span class="zh">耸耸肩</span></div></li>
+<li><div class="term"><strong lang="en">minority</strong><span class="ipa" lang="en-US">/maɪˈnɔrəti/</span></div>
+      <div class="meaning zh">少数，少数群体</div><div class="example"><span lang="en">a minority of participants</span><span class="zh">少数参与者</span></div></li></ul>
+  <p class="empty" hidden>没找到匹配的单词</p>
+</section>
+</main>
+<script>
+const translateButton = document.querySelector('#showZh');
+translateButton.hidden = false;
+translateButton.onclick = () => {
+  const hide = document.body.classList.toggle('english-only');
+  translateButton.setAttribute('aria-pressed', String(!hide));
+};
+const players = [];
+function stopAll() { for (const stop of players) stop(); }
+for (const audio of document.querySelectorAll('article audio')) {
+  const card = audio.closest('article');
+  const find = s => card.querySelector(s);
+  const panel = find('.player'), play = find('.play'), loop = find('.loop');
+  const speed = find('select'), seek = find('.seek'), now = find('.now');
+  const progress = find('.progress'), lines = [...card.querySelectorAll('.line')];
+  const length = Number(seek.max);
+  let clip = null, lineIndex = -1;
+  const notice = find('.notice');
+  const asset = audio.getAttribute('src').slice(0,-4);
+  function sentenceURL(index){ return asset + '-' + index + '.wav'; }
+  function failed(e) { if (e.name!=='AbortError') notice.hidden=false; }
+  audio.addEventListener('error', failed);
+  audio.addEventListener('playing', ()=>{notice.hidden=true});
+  function render() {
+    const t = clip ? Number(lines[lineIndex].dataset.start)+clip.currentTime : audio.currentTime;
+    const playing = Boolean(clip) || (!audio.paused && !audio.ended);
+    const active = clip ? lineIndex : playing ? lines.reduce((v,b,i)=>t>=Number(b.dataset.start)?i:v,-1) : -1;
+    now.textContent = Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+    seek.value=t; progress.setAttribute('width',Math.min(464,464*t/length));
+    play.classList.toggle('playing',playing);
+    play.classList.toggle('single-active',Boolean(clip));
+    play.title = clip ? '停止单句' : playing ? '暂停' : '播放整段';
+    play.setAttribute('aria-label',play.title);
+    lines.forEach((b,i)=>b.classList.toggle('current',i===active));
+  }
+  function stopClip(){
+    if(!clip) return;
+    const previous=clip;
+    clip=null;lineIndex=-1;
+    previous.onended=previous.ontimeupdate=previous.onerror=null;
+    previous.pause();
+    render();
+  }
+  players.push(()=>{stopClip();audio.pause();render()});
+  play.onclick=()=>{
+    if (clip) {stopClip();return;}
+    if (!audio.paused) {audio.pause();return;}
+    stopAll();
+    notice.hidden=true;
+    if(audio.error) audio.load();
+    if(audio.ended) audio.currentTime=0;
+    audio.defaultPlaybackRate=audio.playbackRate=Number(speed.value);
+    audio.play().catch(failed);
+  };
+  lines.forEach((b,i)=>b.onclick=()=>{
+    stopAll();
+    notice.hidden=true;
+    if(audio.currentTime) audio.currentTime=0;
+    lineIndex=i;
+    const sample=new Audio(sentenceURL(i));
+    clip=sample;
+    sample.loop=false;
+    sample.defaultPlaybackRate=sample.playbackRate=Number(speed.value);
+    sample.ontimeupdate=render;
+    sample.onended=()=>{if(clip===sample)stopClip()};
+    sample.onerror=e=>{if(clip===sample){stopClip();failed(e)}};
+    sample.play().catch(e=>{if(clip===sample){stopClip();failed(e)}});
+    render();
+  });
+  loop.onclick=()=>{
+    audio.loop=!audio.loop;
+    loop.setAttribute('aria-pressed',String(audio.loop));
+  };
+  speed.onchange=()=>{
+    audio.playbackRate=Number(speed.value);
+    if(clip) clip.playbackRate=audio.playbackRate;
+  };
+  seek.oninput=()=>{
+    const value=Number(seek.value);
+    stopClip();audio.currentTime=value;render();
+  };
+  for (const event of ['play','playing','pause','timeupdate','seeked','ended']) audio.addEventListener(event,render);
+  if(!audio.error){panel.hidden=false;audio.hidden=true;}
+  render();
+}
+
+
+const tabs = [...document.querySelectorAll('nav button')];
+const lessons = [...document.querySelectorAll('article')];
+const mobile = matchMedia('(max-width:900px)');
+function selectLesson(i) {
+  tabs.forEach((tab,j)=>tab.setAttribute('aria-pressed',String(j===i)));
+  lessons.forEach((card,j)=>card.classList.toggle('selected',i===j));
+}
+tabs.forEach((tab,i)=>tab.onclick=()=>{
+  if (tab.getAttribute('aria-pressed')==='true') return;
+  stopAll();
+  selectLesson(i);
+});
+selectLesson(0);
+document.querySelector('nav').hidden=false;
+document.querySelector('.library').classList.add('switched');
+mobile.addEventListener('change',e=>{
+  if(!e.matches) return;
+  const active=lessons.findIndex(card=>card.querySelector('.play.playing'));
+  if(active>=0) selectLesson(active);
+});
+
+const book = document.querySelector('.notebook');
+const changeView = document.querySelector('#changeView');
+const wordCount = document.querySelector('#wordCount');
+const wordList = book.querySelector('ul');
+const entries = Array.from(wordList.children);
+const query = book.querySelector('input');
+const order = book.querySelector('select');
+function filterWords() {
+  const keyword=query.value.trim().toLowerCase();
+  let n=0;
+  for (const row of entries) {
+    row.hidden=!row.textContent.toLowerCase().includes(keyword);
+    if(!row.hidden) n++;
+  }
+  wordCount.textContent=n+' 词';
+  book.querySelector('.empty').hidden=n!==0;
+}
+query.addEventListener('input',()=>{filterWords(); window.scrollTo(0,0)});
+order.onchange=()=>{
+  const items=entries.slice();
+  if (order.value==='abc') items.sort((a,b)=>a.querySelector('strong').textContent.localeCompare(b.querySelector('strong').textContent,'en'));
+  wordList.replaceChildren(...items);
+  window.scrollTo(0,0);
+};
+function showSection(){
+  const words=location.hash==='#words';
+  stopAll();
+  document.body.classList.toggle('is-book',words);
+  book.hidden=wordCount.hidden=!words;
+  document.querySelector('#pageTitle').textContent=words?'生词本':'TED 原声听写';
+  changeView.href=words?'#listening':'#words';
+  changeView.querySelector('span').textContent=words?'听写':'生词本';
+  document.title=words?'生词本 · TED 原声听写':'TED 原声听写 · 我的复习册';
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',showSection);
+filterWords();
+showSection();
+</script>
+</body>
+</html>
